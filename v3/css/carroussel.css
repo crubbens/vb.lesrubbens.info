@@ -1,0 +1,265 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#2e2c2c;
+    font-family:Arial, sans-serif;
+    overflow-x:hidden;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.slider-container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:40px 20px;
+    position:relative;
+}
+
+.slider{
+    position:relative;
+    height:650px;
+    perspective:1800px;
+}
+
+/* ==========================
+   SLIDES
+========================== */
+
+.slide{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    width:78%;
+    height:100%;
+
+    border-radius:24px;
+    overflow:hidden;
+
+    transition:
+    transform .8s ease,
+    opacity .8s ease,
+    filter .8s ease;
+
+    cursor:pointer;
+    opacity:0;
+}
+
+.slide img{
+    width: 100%;
+    height:100%;
+    object-fit:contain;
+background:#1f1f1f;
+    transition:
+    transform 6s ease;
+}
+
+/* Overlay sombre */
+.slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(to top, rgba(0,0,0,.8), rgba(255,255,255,.1), rgba(0,0,0,.8));
+    z-index:2;
+}
+
+/* ==========================
+   TEXTE
+========================== */
+
+.caption{
+    position:absolute;
+    bottom:40px;
+    left:40px;
+    z-index:3;
+    color:white;
+}
+
+.caption h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.caption p{
+    font-size:18px;
+    opacity:.9;
+}
+
+/* ==========================
+   ACTIVE
+========================== */
+.slide.active{
+    opacity:1;
+    z-index:5;
+    transform: translate(-50%,-50%) rotateY(0deg) scale(1);
+    filter:none;
+    box-shadow: 0 30px 80px rgba(0,0,0,.35);
+}
+
+.slide.active img{
+    transform:scale(1.1);
+}
+
+/* ==========================
+   PREVIOUS
+========================== */
+.slide.prev{
+    opacity:.75;
+    z-index:4;
+    transform: translate(-95%,-50%) rotateY(18deg) scale(.82);
+    filter: blur(1px) brightness(.8);
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+/* ==========================
+   NEXT
+========================== */
+
+.slide.next{
+    opacity:.75;
+    z-index:4;
+    transform: translate(-5%,-50%) rotateY(-18deg) scale(.82);
+    filter: blur(1px) brightness(.8);
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+/* ==========================
+   HIDDEN
+========================== */
+
+.slide.hidden{
+    opacity:0;
+    transform:
+    translate(-50%,-50%)
+    scale(.5);
+    z-index:1;
+}
+
+/* ==========================
+   FLÈCHES
+========================== */
+
+.nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:60px;
+    height:60px;
+    border:none;
+    border-radius:50%;
+    background-color:#6b6b6b;
+    cursor:pointer;
+    font-size:28px;
+    z-index:20;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.nav:hover{
+    background-color:#111;
+    color:white;
+}
+
+.prev-btn{
+    left:10px;
+}
+
+.next-btn{
+    right:10px;
+}
+
+/* ==========================
+   PROGRESS BAR
+========================== */
+
+.progress-container{
+
+    width:100%;
+    max-width:800px;
+
+    height:5px;
+
+    background:
+    rgba(0,0,0,.12);
+
+    border-radius:10px;
+
+    margin:30px auto 0;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+
+    height:100%;
+
+    width:25%;
+
+    background:#111;
+
+    transition:.5s ease;
+
+    border-radius:10px;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+    .slider{
+        height:420px;
+    }
+
+    .slide{
+        width:90%;
+    }
+
+    .slide.prev{
+
+        transform:
+        translate(-80%,-50%)
+        rotateY(12deg)
+        scale(.75);
+
+    }
+
+    .slide.next{
+
+        transform:
+        translate(-20%,-50%)
+        rotateY(-12deg)
+        scale(.75);
+
+    }
+
+    .caption{
+        left:20px;
+        bottom:20px;
+    }
+
+    .caption h2{
+        font-size:24px;
+    }
+
+    .caption p{
+        font-size:14px;
+    }
+
+    .nav{
+        width:45px;
+        height:45px;
+        font-size:20px;
+    }
+
+}

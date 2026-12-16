@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/carroussel.css?v=20261115">
+<title>Premium Coverflow Slider</title>
+</head>
+<body>
+
+<div class="slider-container">
+
+    <button class="nav prev-btn">&#10094;</button>
+
+    <div class="slider">
+
+        <div class="slide">
+            <img src="images/business_class.png">
+            <div class="caption">
+                <h2>Business Class</h2>
+                <p>👤 Up to 3 passengers<br>
+                    🧳 Up to 3 suitcases</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/first_class.png">
+            <div class="caption">
+                <h2>First Class</h2>
+                <p>👤 Up to 3 passengers<br>
+                    🧳 Up to 3 suitcases</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/luxury_SUV.png">
+            <div class="caption">
+                <h2>Luxury SUV</h2>
+                <p>👤 Up to 4 passengers<br>
+                    🧳 Up to 4 suitcases</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/business_van.png">
+            <div class="caption">
+                <h2>Business Van</h2>
+                <p>👤 Up to 5 passengers<br>
+                    🧳 Up to 5 suitcases</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/business_van_8seats.png">
+            <div class="caption">
+                <h2>8 Seaters Van</h2>
+                <p>👤 Up to 8 passengers<br>
+                    🧳 Up to 8 suitcases</p>
+            </div>
+        </div>
+
+
+    </div>
+
+    <button class="nav next-btn">&#10095;</button>
+
+   
+
+</div>
+
+<script>
+
+const slides =
+document.querySelectorAll('.slide');
+
+const nextBtn =
+document.querySelector('.next-btn');
+
+const prevBtn =
+document.querySelector('.prev-btn');
+
+const progressBar =
+document.querySelector('.progress-bar');
+
+let current = 0;
+
+
+function updateSlider(){
+
+    slides.forEach(slide=>{
+        slide.className = "slide hidden";
+    });
+
+    const prev =
+    (current - 1 + slides.length)
+    % slides.length;
+
+    const next =
+    (current + 1)
+    % slides.length;
+
+    slides[current].className =
+    "slide active";
+
+    slides[prev].className =
+    "slide prev";
+
+    slides[next].className =
+    "slide next";
+
+}
+
+nextBtn.addEventListener('click',()=>{
+
+    current =
+    (current + 1)
+    % slides.length;
+
+    updateSlider();
+
+});
+
+prevBtn.addEventListener('click',()=>{
+
+    current =
+    (current - 1 + slides.length)
+    % slides.length;
+
+    updateSlider();
+
+});
+
+slides.forEach((slide,index)=>{
+
+    slide.addEventListener('click',()=>{
+
+        current = index;
+
+        updateSlider();
+
+    });
+
+});
+
+/* Swipe mobile */
+
+let startX = 0;
+
+document
+.querySelector('.slider')
+.addEventListener('touchstart',(e)=>{
+
+    startX =
+    e.touches[0].clientX;
+
+});
+
+document
+.querySelector('.slider')
+.addEventListener('touchend',(e)=>{
+
+    const endX =
+    e.changedTouches[0].clientX;
+
+    if(endX < startX - 50){
+
+        current =
+        (current + 1)
+        % slides.length;
+
+    }
+
+    if(endX > startX + 50){
+
+        current =
+        (current - 1 + slides.length)
+        % slides.length;
+
+    }
+
+    updateSlider();
+
+});
+
+updateSlider();
+
+
+</script>
+
+</body>
+</html>
