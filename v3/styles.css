@@ -59,27 +59,8 @@ h2{
     /*border:1px solid rgba(255,255,255)*/
 }
 
-@media (max-width: 768px){
-    .vehicle-details{
-        display:none;
-    }
-    .container{
-        flex-direction: column;
-    }
-    .company-card{
-        order: 2;
-        width:100% !important;
-    }
-    .moto{
-        padding:0px;
-    }
-    .booking-card{
-        order: 1;
-        width:100% !important;
-    }
-}
-
 .moto{
+    color:var(--gold);
     padding-top: 5px;
     background: linear-gradient(145deg,rgba(0,0,0,.6),rgba(150,150,150,.8));
     border-radius: 20px;
@@ -273,7 +254,6 @@ border-radius: 0 22px 22px 0;
     cursor:pointer;
 }
 
-
 .field select option{
     background:#1a1d23;
     color:var(--gold-light);
@@ -369,6 +349,9 @@ select{
 
 /* RESPONSIVE */
 @media(max-width:768px){
+    body{
+        padding:2px;
+    }
     .form-row{
         grid-template-columns:1fr;
         gap:0;
@@ -384,5 +367,25 @@ select{
     }
     .submit-btn{
         width:100%;
+    }
+    .vehicle-details{
+        display:none;
+    }
+    .container{
+        flex-direction: column;
+    }
+    .company-card{
+        order: 2;
+        width:100% !important;
+      }
+    .moto{
+        padding:0px;
+    }
+    .moto h2{
+        font-size:18px;
+    }
+    .booking-card{
+        order: 1;
+        width:100% !important;
     }
 }
