@@ -132,6 +132,14 @@ h2{
     box-shadow: 0 12px 25px rgba(0,0,0,.35);
 }
 
+button#standardJourney {
+border-radius: 22px 0 0 22px;
+}
+
+button#airportJourney {
+border-radius: 0 22px 22px 0;
+}
+
 .tab{
     position:relative;
     flex:1;
@@ -152,14 +160,6 @@ h2{
     border:1px solid rgba(211,180,138,.2);
 }
 
-button#standardJourney.active {
-border-radius: 22px 0 0 22px;
-}
-
-button#airportJourney.active {
-border-radius: 0 22px 22px 0;
-}
-
 .tab.active::after {
     content: "";
     position: absolute;
@@ -168,17 +168,8 @@ border-radius: 0 22px 22px 0;
     bottom: 0;
     height: 3px;
     border-radius: 30px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        #d3b48a 20%,
-        #f4e2c4 50%,
-        #d3b48a 80%,
-        transparent 100%
-    );
-    box-shadow:
-        0 0 8px rgba(211,180,138,.4),
-        0 0 18px rgba(211,180,138,.25);
+    background: linear-gradient(90deg,transparent 0%,#d3b48a 20%,#f4e2c4 50%,#d3b48a 80%,transparent 100%);
+    box-shadow:0 0 8px rgba(211,180,138,.4),0 0 18px rgba(211,180,138,.25);
 }
 
 /* LAYOUT */

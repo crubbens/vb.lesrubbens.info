@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "v3/**"
+      - "/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
