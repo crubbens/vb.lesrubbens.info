@@ -28,6 +28,8 @@
 
 <div class="booking-card">
     <div class="card-glow"></div>
+    <form id="booking_form" method="post" action="https://vb.lesrubbens.info/booking_submit.html">
+        <input type="hidden" name="booking_type" value="standard">
     <!-- Tabs -->
     <div class="tabs">
         <button type="button" class="tab active" title="Standard" id="standardJourney" onclick="showStandardJourney()">
@@ -37,7 +39,7 @@
             <i class="fa-solid fa-plane"></i>
         </button>
     </div>
-    <form>
+
         <!-- Date / Heure -->
         <div class="form-row">
             <div class="field">
