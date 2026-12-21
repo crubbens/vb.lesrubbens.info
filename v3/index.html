@@ -28,7 +28,7 @@
 
 <div class="booking-card">
     <div class="card-glow"></div>
-    <form id="booking_form" method="post" action="https://vb.lesrubbens.info/booking_submit.html">
+    <form id="bookingForm" method="post" action="https://vb.lesrubbens.info/booking_submit.html">
         <input type="hidden" name="booking_type" value="standard">
     <!-- Tabs -->
     <div class="tabs">
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', function() {
             error.style.display = 'none';
         });
     });
-    const form = document.getElementById('pickVehicleForm');
+    const form = document.getElementById('bookingForm');
     if(form) {
         form.addEventListener('submit', function(e) {
             const selected = document.querySelector('input[name="vehicle_class"]:checked'
