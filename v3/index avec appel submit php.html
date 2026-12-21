@@ -1,0 +1,324 @@
+<style>
+form{
+    width:100%;box-sizing:border-box;border:2px solid #d4af37;border-radius:10px;padding:10px;margin-bottom:20px
+}
+input,textarea,button{
+    border:0;border-radius:3px;padding:10px;margin-bottom:10px;box-sizing:border-box
+}
+label{
+    display:block;margin:5px 0;color:#fff}button{width:250px;background:#d4af37;color:#000;font-weight:bold;cursor:pointer
+}
+button:hover{
+    background:#FF5F1F}.submit{text-align:center}.suggestions{position:absolute;top:100%;left:0;width:100%;z-index:9999;background:#fff;border:1px solid #ccc;max-height:200px;overflow:auto
+}
+.suggestion-item{
+    padding:10px;color:#000;cursor:pointer}.suggestion-item:hover{background:#eee
+}
+.row{
+    display:flex;gap:30px;justify-content:center;flex-wrap:wrap}.title{color:#d4af37
+}
+.row-inline {
+    display: flex;
+    gap: 5px;          /* espace entre les deux champs */
+    align-items: flex-end;
+    margin-bottom: 0px;
+}
+.row-inline label {
+    display: block;
+    margin-bottom: 5px;
+}
+.row-inline input {
+    width: 130px;
+}
+.field input[type="datetime-local"] {
+    border-radius:3px;
+    font-size:12px;
+    height: 41px;
+    line-height: 40px;
+    width: 250px;
+    max-width: 69% !important;
+    -webkit-appearance: none;
+    appearance: none;
+}
+</style>
+
+<form id="booking-standard" method="post" action="https://vb.lesrubbens.info/booking_submit.php">
+    <input type="hidden" name="booking_type" value="standard"><h3 class="title">Standard Transfer</h3>
+    <div style="position:relative"><label for="standard_origin">Pickup Address</label>
+        <input id="standard_origin" name="standard_origin_address" type="text" required autocomplete="off">
+        <div id="standard_origin_suggestions" class="suggestions"></div>
+    </div>
+        <input type="hidden" id="standard_origin_lat" name="standard_origin_lat">
+        <input type="hidden" id="standard_origin_lng" name="standard_origin_lng">
+    <div style="position:relative">
+        <label for="standard_destination">Destination Address</label>
+        <input id="standard_destination" name="standard_destination_address" type="text" required autocomplete="off">
+        <div id="standard_destination_suggestions" class="suggestions"></div>
+    </div>
+        <input type="hidden" id="standard_destination_lat" name="standard_destination_lat">
+        <input type="hidden" id="standard_destination_lng" name="standard_destination_lng">
+    <div style="border-bottom:2px solid silver">
+        <label for="standard_datetime">Date &amp; Time</label>
+        <input id="standard_datetime" name="standard_datetime" type="datetime-local" required>
+    </div>
+    <div class="row">
+        <label><input id="standard_pets" name="standard_pets" type="checkbox" value="1"> Pets</label>
+        <label><input id="standard_luggage" name="standard_luggage" type="checkbox" value="1"> Luggage</label>
+    </div>
+        <label for="standard_note">Note to driver</label>
+        <textarea id="standard_note" name="standard_note" rows="3" placeholder="Extra requirement or special needs..."></textarea>
+    <div class="submit">
+        <button type="submit">Confirm Reservation</button>
+    </div>
+</form>
+
+<script>
+function setupAutocomplete(inputId, latId, lngId, suggestionsId) {
+
+    const input = document.getElementById(inputId);
+    const suggestionsBox = document.getElementById(suggestionsId);
+
+    if (!input || !suggestionsBox) {
+        console.error("Autocomplete : élément introuvable", inputId, suggestionsId);
+        return;
+    }
+
+    let debounceTimer = null;
+    let controller = null;
+
+    function isUKAddress(q) {
+        return /[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i.test(q);
+    }
+
+    async function searchAddresses(q) {
+
+        // Annule la recherche précédente
+        if (controller) {
+            controller.abort();
+        }
+
+        controller = new AbortController();
+        const signal = controller.signal;
+
+        let results = [];
+
+        try {
+
+            // ==========================================
+            // 🇫🇷 BAN - France
+            // ==========================================
+            if (!isUKAddress(q)) {
+
+                try {
+
+                    const resFR = await fetch(
+                        `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(q)}&limit=8`,
+                        { signal }
+                    );
+
+                    if (resFR.ok) {
+
+                        const dataFR = await resFR.json();
+
+                        dataFR.features.forEach(f => {
+
+                            results.push({
+                                label: f.properties.label,
+                                lat: f.geometry.coordinates[1],
+                                lon: f.geometry.coordinates[0]
+                            });
+
+                        });
+
+                    }
+
+                } catch (e) {
+
+                    if (e.name !== "AbortError") {
+                        console.error("BAN error:", e);
+                    }
+
+                }
+            }
+
+            // ==========================================
+            // 🌍 PHOTON - UK + INTERNATIONAL
+            // ==========================================
+            try {
+
+                const resPH = await fetch(
+                    `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8`,
+                    { signal }
+                );
+
+                if (resPH.ok) {
+
+                    const dataPH = await resPH.json();
+
+                    dataPH.features.forEach(item => {
+
+                        // Ignore la France
+                        if (
+                            item.properties.country &&
+                            item.properties.country.toLowerCase() === "france"
+                        ) {
+                            return;
+                        }
+
+                        const p = item.properties;
+
+                        let label = "";
+
+                        if (p.name) {
+                            label += p.name;
+                        }
+
+                        if (p.street && !label.includes(p.street)) {
+                            label += (label ? ", " : "") + p.street;
+                        }
+
+                        if (p.city) {
+                            label += (label ? ", " : "") + p.city;
+                        }
+
+                        if (p.state) {
+                            label += (label ? ", " : "") + p.state;
+                        }
+
+                        if (p.country) {
+                            label += (label ? ", " : "") + p.country;
+                        }
+
+                        if (!label.trim()) {
+                            return;
+                        }
+
+                        results.push({
+                            label: label,
+                            lat: item.geometry.coordinates[1],
+                            lon: item.geometry.coordinates[0]
+                        });
+
+                    });
+
+                }
+
+            } catch (e) {
+
+                if (e.name !== "AbortError") {
+                    console.error("Photon error:", e);
+                }
+
+            }
+
+            // ==========================================
+            // Suppression doublons
+            // ==========================================
+            const seen = new Set();
+
+            results = results.filter(r => {
+
+                const key = r.label.toLowerCase();
+
+                if (seen.has(key)) {
+                    return false;
+                }
+
+                seen.add(key);
+                return true;
+
+            });
+
+            // ==========================================
+            // Affichage suggestions
+            // ==========================================
+            suggestionsBox.innerHTML = "";
+
+            results.forEach(r => {
+
+                const item = document.createElement("div");
+                item.className = "suggestion-item";
+                item.textContent = r.label;
+
+                item.addEventListener("click", () => {
+
+                    input.value = r.label;
+
+                    document.getElementById(latId).value = r.lat;
+                    document.getElementById(lngId).value = r.lon;
+
+                    suggestionsBox.innerHTML = "";
+
+                });
+
+                suggestionsBox.appendChild(item);
+
+            });
+
+        } catch (e) {
+
+            if (e.name !== "AbortError") {
+                console.error(e);
+            }
+
+        }
+    }
+
+    // ==========================================
+    // Debounce 300 ms
+    // ==========================================
+    input.addEventListener("input", () => {
+
+        clearTimeout(debounceTimer);
+
+        const q = input.value.trim();
+
+        if (q.length < 3) {
+            suggestionsBox.innerHTML = "";
+            return;
+        }
+
+        debounceTimer = setTimeout(() => {
+            searchAddresses(q);
+        }, 300);
+
+    });
+
+    // ==========================================
+    // Fermeture suggestions
+    // ==========================================
+    document.addEventListener("click", (e) => {
+
+        if (
+            e.target !== input &&
+            !suggestionsBox.contains(e.target)
+        ) {
+            suggestionsBox.innerHTML = "";
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// PICKUP
+// ==========================================
+setupAutocomplete(
+    "standard_origin",
+    "standard_origin_lat",
+    "standard_origin_lng",
+    "standard_origin_suggestions"
+);
+
+// ==========================================
+// DESTINATION
+// ==========================================
+setupAutocomplete(
+    "standard_destination",
+    "standard_destination_lat",
+    "standard_destination_lng",
+    "standard_destination_suggestions"
+);
+
+</script>

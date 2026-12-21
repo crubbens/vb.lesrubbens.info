@@ -1,0 +1,30 @@
+**********************
+* LISTE DES CHAMPS DANS LA BASE bookings
+**********************
+
+id  int(11) NO  PRI NULL    auto_increment
+booking_type    varchar(50) YES standard
+first_name  varchar(100)    NO  NULL
+last_name   varchar(100)    NO  NULL
+phone   varchar(50) NO  NULL
+email   varchar(255)    NO  MUL NULL
+customer_address    varchar(255)    YES NULL
+customer_city   varchar(100)    YES NULL
+customer_postcode   varchar(20) YES NULL
+pickup_address  varchar(255)    NO  NULL
+pickup_lat  decimal(10,8)   YES NULL
+pickup_lng  decimal(11,8)   YES NULL
+destination_address varchar(255)    NO  NULL
+destination_lat decimal(10,8)   YES NULL
+destination_lng decimal(11,8)   YES NULL
+travel_datetime datetime    NO  MUL NULL
+flight_number   varchar(50) YES NULL
+passengers  int(11) YES 1
+vehicle_type    varchar(50) YES NULL
+pets    tinyint(1)  YES 0
+luggage tinyint(1)  YES 0
+note    text    YES NULL
+quoted_price    decimal(10,2)   YES NULL
+status  enum('pending','quoted','accepted','completed','cancelled') YES MUL
+pending created_at  timestamp   YES current_timestamp()
+updated_at  timestamp   YES NULL    on update current_timestamp()
