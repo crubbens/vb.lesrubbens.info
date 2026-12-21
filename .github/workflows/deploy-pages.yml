@@ -36,7 +36,7 @@ jobs:
       - name: Prepare website
         run: |
           mkdir _site
-          cp -R v3/. _site/
+          cp -R . _site/
           rm -f _site/autocomplete.php
           touch _site/.nojekyll
 
