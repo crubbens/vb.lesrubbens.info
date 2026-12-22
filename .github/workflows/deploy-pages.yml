@@ -35,8 +35,11 @@ jobs:
 
       - name: Prepare website
         run: |
-          mkdir _site
-          cp -R . _site/
+          mkdir -p _site
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name .git \
+            ! -name _site \
+            -exec cp -R {} _site/ \;
           rm -f _site/autocomplete.php
           touch _site/.nojekyll
 
