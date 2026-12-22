@@ -44,11 +44,11 @@
         <div class="form-row">
             <div class="field">
                 <i class="fa-regular fa-calendar"></i>
-                <input type="date">
+                <input type="date" name="travel_date">
             </div>
             <div class="field">
                 <i class="fa-regular fa-clock"></i>
-                <input type="time">
+                <input type="time" name="travel_time">
             </div>
         </div>
         <div class="separator"></div>
@@ -56,26 +56,26 @@
         <div class="field full-width">
             <i class="fa-solid fa-location-dot"></i>
             <input type="text"
-                   placeholder="Pick-up Address">
+                   placeholder="Pick-up Address" name="origin_address">
         </div>
         <!-- Destination -->
         <div class="field-group">
             <div class="field destination">
                 <i class="fa-regular fa-flag"></i>
                 <input type="text"
-                       placeholder="Destination">
+                       placeholder="Destination" name="destination_address">
             </div>
             <div class="field trip-type">
                 <i class="fas fa-route"></i>
-                <select>
-                    <option>Journey Type</option>
+                <select name="journey_type">
+                    <option value="" disabled selected>Journey Type</option>
                     <option>One Way</option>
                     <option>Return</option>
                 </select>
             </div>
             <div class="field hidden flight-number">
                 <i class="fas fa-plane-departure"></i>
-                <input type="text" placeholder="Flight Number">
+                <input type="text" placeholder="Flight Number" name="flight_number">
             </div>
         </div>
         <div class="separator"></div>
@@ -84,8 +84,8 @@
         <div class="form-row3">
             <div class="field">
                 <i class="fa-solid fa-people-group"></i>
-                <select>
-                    <option>Passenger</option>
+                <select name="passengers">
+                    <option value="" disabled selected>Passenger</option>
                     <option>1</option>
                     <option>2</option>
                     <option>3</option>
@@ -95,8 +95,8 @@
             </div>
             <div class="field">
                 <i class="fa-solid fa-suitcase"></i>
-                <select>
-                    <option>Luggage</option>
+                <select name="luggage">
+                    <option value="" disabled selected>Luggage</option>
                     <option>None</option>
                     <option>1</option>
                     <option>2</option>
@@ -107,8 +107,8 @@
             </div>
             <div class="field">
                 <i class="fa-solid fa-paw"></i>
-                <select>
-                    <option>Pet</option>
+                <select name="pets">
+                    <option value="" disabled selected>Pet</option>
                     <option>None</option>
                     <option>Small</option>
                     <option>Medium</option>
@@ -200,7 +200,7 @@
         <div class="form-row">
             <div class="field noteToDriver">
                 <i class="fa-regular fa-note-sticky"></i>
-                <textarea placeholder="Note to driver"></textarea>
+                <textarea placeholder="Note to driver" name="note"></textarea>
             </div>
         </div>
         <button class="submit-btn">
@@ -237,6 +237,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function showStandardJourney() {
+    document.querySelector('[name="booking_type"]').value = 'standard';
     document.getElementById('standardJourney').classList.add('active');
     document.getElementById('airportJourney').classList.remove('active');
     document.querySelector('.trip-type').classList.remove('hidden');
@@ -244,6 +245,7 @@ function showStandardJourney() {
 }
 
 function showAirportJourney() {
+    document.querySelector('[name="booking_type"]').value = 'airport';
     document.getElementById('airportJourney').classList.add('active');
     document.getElementById('standardJourney').classList.remove('active');
     document.querySelector('.trip-type').classList.add('hidden');
