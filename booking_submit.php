@@ -197,8 +197,8 @@ try {
     error_log('Booking insert failed: ' . $e->getMessage());
     show_error('Your booking could not be saved. Please try again or contact us.', 500);
 }
-
-$to = 'crubbens@gmail.com, valeriebonhomme@gmail.com';
+/* MAIL TO BOOKING TEAM */
+$to = 'booking@vb.lesrubbens.info'; //, valeriebonhomme@gmail.com';
 $subject = 'New Booking Request';
 $message = "NEW BOOKING REQUEST\n=========================================\nCUSTOMER\n"
     . "First Name: $first_name\nLast Name: $last_name\nPhone: $phone\nEmail: $email\n"
@@ -211,12 +211,27 @@ $message = "NEW BOOKING REQUEST\n=========================================\nCUST
     . "Pets: $pets_raw\nLuggage: $luggage_raw\n"
     . "=========================================\nDriver Notes\n$note\n";
 // Prevent header injection; PHP mail() may be disabled by hosting configuration.
-$reply_to = str_replace(["\r", "\n"], '', $email);
-$headers = "From: noreply@vb.lesrubbens.info\r\nReply-To: $reply_to\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+$headers = "From: Bonhomme Travels Ltd <booking@vb.lesrubbens.info>\r\nReply-To: booking@vb.lesrubbens.info\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+if (!mail($to, $subject, $message, $headers)) {
+    error_log('Booking saved but notification email failed.');
+}
+
+/* MAIL TO CUSTOMER */
+$to = $email;
+$subject = 'Your Booking Confirmation';
+$message = "Dear $first_name $last_name,\n\nThank you for your booking with Bonhomme Travels Ltd.\n\nHere are the details of your booking:\n\n"
+    . "Booking Type: $booking_type\nJourney Type: $journey_type\n"
+    . "Pickup: $pickup_address\nDestination: $destination_address\n"
+    . "Date & Time: $travel_datetime\nPassengers: $passengers_raw\n"
+    . "Vehicle: $vehicle_type\nFlight Number: $flight_number\n"
+    . "Pets: $pets_raw\nLuggage: $luggage_raw\n"
+    . "=========================================\nDriver Notes\n$note\n\nBest regards,\nBonhomme Travels Ltd";
+$headers = "From: Bonhomme Travels Ltd <booking@vb.lesrubbens.info>\r\nReply-To: booking@vb.lesrubbens.info\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 if (!mail($to, $subject, $message, $headers)) {
     error_log('Booking saved but notification email failed.');
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reservation Received</title>
 <style>body{background:#111;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;padding:60px 20px}h1{color:#d4af37}.box{max-width:700px;margin:auto}</style>
