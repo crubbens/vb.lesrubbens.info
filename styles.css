@@ -260,6 +260,12 @@ border-radius: 0 22px 22px 0;
     color:var(--placeholder);
 }
 
+.field-error {
+    border: 2px solid #e74c3c !important;
+    background-color: rgba(231, 76, 60, 0.08) !important;
+    box-shadow: 0 0 8px rgba(231, 76, 60, 0.25);
+}
+
 .full-width{
     width:100%;
 }
