@@ -14,209 +14,205 @@
 
 <body>
 <div class="container">
-<div class="company-card">
-    <div>
-        <img src="images/Bonhomme Travels Ltd gold.png" alt="VB Luxury Transport Logo" width="45%;">
-    </div>
-    <div class="moto">
-        <h2>Distinction, Elegance & Discretion</h2>
-        <p>Premium Chauffeur Service in London<br>
-        Experience comfortable, stress&#8209;free travel across London with our friendly, high&#8209;end chauffeur service. Every journey is crafted to feel smooth, welcoming, and reliably luxurious.</p>
-        <p><b>Always on time, always focused on your comfort.</b></p>
-    </div>
-</div>
-
-<div class="booking-card">
-    <div class="card-glow"></div>
-    <form id="bookingForm" method="post" action="https://vb.lesrubbens.info/booking_submit.php" novalidate>
-        <input type="hidden" name="booking_type" value="standard">
-    <!-- Tabs -->
-    <div class="tabs">
-        <button type="button" class="tab active" title="Standard" id="standardJourney" onclick="showStandardJourney()">
-            <i class="fa-solid fa-suitcase"></i>
-        </button>
-        <button type="button" class="tab" title="Airport dropoff/pickup" id="airportJourney" onclick="showAirportJourney()">
-            <i class="fa-solid fa-plane"></i>
-        </button>
+    <div class="company-card">
+        <div>
+            <img src="images/Bonhomme Travels Ltd gold.png" alt="VB Luxury Transport Logo" width="45%;">
+        </div>
+        <div class="moto">
+            <h2>Distinction, Elegance & Discretion</h2>
+            <p>Premium Chauffeur Service in London<br>
+            Experience comfortable, stress&#8209;free travel across London with our friendly, high&#8209;end chauffeur service. Every journey is crafted to feel smooth, welcoming, and reliably luxurious.</p>
+            <p><b>Always on time, always focused on your comfort.</b></p>
+        </div>
     </div>
 
-        <!-- Date / Heure -->
-        <div class="form-row">
-            <div class="field">
-                <i class="fa-regular fa-calendar"></i>
-                <input type="date" name="travel_date">
-            </div>
-            <div class="field">
-                <i class="fa-regular fa-clock"></i>
-                <input type="time" name="travel_time">
-            </div>
-        </div>
-        <div class="separator"></div>
-        <!-- Adresse -->
-        <div class="field full-width">
-            <i class="fa-solid fa-location-dot"></i>
-            <input type="text"
-                   placeholder="Pick-up Address" name="origin_address">
-        </div>
-        <!-- Destination -->
-        <div class="field-group">
-            <div class="field destination">
-                <i class="fa-regular fa-flag"></i>
-                <input type="text"
-                       placeholder="Destination" name="destination_address">
-            </div>
-            <div class="field trip-type">
-                <i class="fas fa-route"></i>
-                <select name="journey_type">
-                    <option value="" disabled selected>Journey Type</option>
-                    <option>One Way</option>
-                    <option>Return</option>
-                </select>
-            </div>
-            <div class="field hidden flight-number">
-                <i class="fas fa-plane-departure"></i>
-                <input type="text" placeholder="Flight Number" name="flight_number">
-            </div>
-        </div>
-        <div class="separator"></div>
-        <!-- Passengers / Bagages / Animal -->
-        
-        <div class="form-row3">
-            <div class="field">
-                <i class="fa-solid fa-people-group"></i>
-                <select name="passengers">
-                    <option value="" disabled selected>Passenger</option>
-                    <option>1</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                    <option>5+</option>
-                </select>
-            </div>
-            <div class="field">
+    <div class="booking-card">
+        <div class="card-glow"></div>
+        <form id="bookingForm" method="post" action="https://vb.lesrubbens.info/booking_submit.php" novalidate>
+            <input type="hidden" name="booking_type" value="standard">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button type="button" class="tab active" title="Standard" id="standardJourney" onclick="showStandardJourney()">
                 <i class="fa-solid fa-suitcase"></i>
-                <select name="luggage">
-                    <option value="" disabled selected>Luggage</option>
-                    <option>None</option>
-                    <option>1</option>
-                    <option>2</option>
-                    <option>3</option>
-                    <option>4</option>
-                    <option>5+</option>
-                </select>
-            </div>
-            <div class="field">
-                <i class="fa-solid fa-paw"></i>
-                <select name="pets">
-                    <option value="" disabled selected>Pet</option>
-                    <option>None</option>
-                    <option>Small</option>
-                    <option>Medium</option>
-                    <option>Large</option>
-                </select>
-            </div>
+            </button>
+            <button type="button" class="tab" title="Airport dropoff/pickup" id="airportJourney" onclick="showAirportJourney()">
+                <i class="fa-solid fa-plane"></i>
+            </button>
         </div>
-        <div class="separator"></div>
-        <div class="photo-accordion">
-            <!-- Business Class -->
-            <div class="vehicle-option">
-                <input type="radio"
-                    id="business"
-                    name="vehicle_class"
-                    value="Business Class">
-                <label for="business"
-                    class="vehicle-label"
-                    style="background-image:url('images/business_class.png');">
 
-                    <div class="info">
-                        <div class="vehicle-name">Business Class</div>
-                        <div class="vehicle-details">
-                            👤 Up to 3 passengers<br>
-                            🧳 Up to 3 suitcases
+            <!-- Date / Heure -->
+            <div class="form-row">
+                <div class="field">
+                    <i class="fa-regular fa-calendar"></i>
+                    <input type="date" name="travel_date">
+                </div>
+                <div class="field">
+                    <i class="fa-regular fa-clock"></i>
+                    <input type="time" name="travel_time">
+                </div>
+            </div>
+            <div class="separator"></div>
+            <!-- Adresse -->
+            <div class="field full-width">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text"
+                    placeholder="Pick-up Address" name="origin_address">
+            </div>
+            <!-- Destination -->
+            <div class="field-group">
+                <div class="field destination">
+                    <i class="fa-regular fa-flag"></i>
+                    <input type="text"
+                        placeholder="Destination" name="destination_address">
+                </div>
+                <div class="field trip-type">
+                    <i class="fas fa-route"></i>
+                    <select name="journey_type">
+                        <option value="" disabled selected>Journey Type</option>
+                        <option>One Way</option>
+                        <option>Return</option>
+                    </select>
+                </div>
+                <div class="field hidden flight-number">
+                    <i class="fas fa-plane-departure"></i>
+                    <input type="text" placeholder="Flight Number" name="flight_number">
+                </div>
+            </div>
+            <div class="separator"></div>
+            <!-- Passengers / Bagages / Animal -->
+            
+            <div class="form-row3">
+                <div class="field">
+                    <i class="fa-solid fa-people-group"></i>
+                    <select name="passengers">
+                        <option value="" disabled selected>Passenger</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5+</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <i class="fa-solid fa-suitcase"></i>
+                    <select name="luggage">
+                        <option value="" disabled selected>Luggage</option>
+                        <option>None</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5+</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <i class="fa-solid fa-paw"></i>
+                    <select name="pets">
+                        <option value="" disabled selected>Pet</option>
+                        <option>None</option>
+                        <option>Small</option>
+                        <option>Medium</option>
+                        <option>Large</option>
+                    </select>
+                </div>
+            </div>
+            <div class="separator"></div>
+            <div class="photo-accordion">
+                <!-- Business Class -->
+                <div class="vehicle-option">
+                    <input type="radio"
+                        id="business"
+                        name="vehicle_class"
+                        value="Business Class">
+                    <label for="business"
+                        class="vehicle-label"
+                        style="background-image:url('images/business_class.png');">
+
+                        <div class="info">
+                            <div class="vehicle-name">Business Class</div>
+                            <div class="vehicle-details">
+                                👤 Up to 3 passengers<br>
+                                🧳 Up to 3 suitcases
+                            </div>
                         </div>
-                    </div>
-                </label>
-            </div>
-            <!-- First Class -->
-            <div class="vehicle-option">
-                <input type="radio"
-                    id="first"
-                    name="vehicle_class"
-                    value="First Class">
-                <label for="first"
-                    class="vehicle-label"
-                    style="background-image:url('images/first_class.png');">
-                    <div class="info">
-                        <div class="vehicle-name">First Class</div>
-                        <div class="vehicle-details">
-                            👤 Up to 3 passengers<br>
-                            🧳 Up to 3 suitcases
+                    </label>
+                </div>
+                <!-- First Class -->
+                <div class="vehicle-option">
+                    <input type="radio"
+                        id="first"
+                        name="vehicle_class"
+                        value="First Class">
+                    <label for="first"
+                        class="vehicle-label"
+                        style="background-image:url('images/first_class.png');">
+                        <div class="info">
+                            <div class="vehicle-name">First Class</div>
+                            <div class="vehicle-details">
+                                👤 Up to 3 passengers<br>
+                                🧳 Up to 3 suitcases
+                            </div>
                         </div>
-                    </div>
-                </label>
-            </div>
-            <!-- Luxury SUV -->
-            <div class="vehicle-option">
-                <input type="radio"
-                    id="suv"
-                    name="vehicle_class"
-                    value="Luxury SUV">
-                <label for="suv"
-                    class="vehicle-label"
-                    style="background-image:url('images/luxury_SUV.png');">
-                    <div class="info">
-                        <div class="vehicle-name">Luxury SUV</div>
-                        <div class="vehicle-details">
-                            👤 Up to 4 passengers<br>
-                            🧳 Up to 4 suitcases
+                    </label>
+                </div>
+                <!-- Luxury SUV -->
+                <div class="vehicle-option">
+                    <input type="radio"
+                        id="suv"
+                        name="vehicle_class"
+                        value="Luxury SUV">
+                    <label for="suv"
+                        class="vehicle-label"
+                        style="background-image:url('images/luxury_SUV.png');">
+                        <div class="info">
+                            <div class="vehicle-name">Luxury SUV</div>
+                            <div class="vehicle-details">
+                                👤 Up to 4 passengers<br>
+                                🧳 Up to 4 suitcases
+                            </div>
                         </div>
-                    </div>
-                </label>
-            </div>
-            <!-- Business Van -->
-            <div class="vehicle-option" id="pickVehicleForm">
-                <input type="radio"
-                    id="van"
-                    name="vehicle_class"
-                    value="Business Van">
-                <label for="van"
-                    class="vehicle-label"
-                    style="background-image:url('images/business_van.png');">
-                    <div class="info">
-                        <div class="vehicle-name">Business Van</div>
-                        <div class="vehicle-details">
-                            👤 Up to 8 passengers<br>
-                            🧳 Up to 8 suitcases
+                    </label>
+                </div>
+                <!-- Business Van -->
+                <div class="vehicle-option" id="pickVehicleForm">
+                    <input type="radio"
+                        id="van"
+                        name="vehicle_class"
+                        value="Business Van">
+                    <label for="van"
+                        class="vehicle-label"
+                        style="background-image:url('images/business_van.png');">
+                        <div class="info">
+                            <div class="vehicle-name">Business Van</div>
+                            <div class="vehicle-details">
+                                👤 Up to 8 passengers<br>
+                                🧳 Up to 8 suitcases
+                            </div>
                         </div>
-                    </div>
-                </label>
+                    </label>
+                </div>
             </div>
-        </div>
-        <div id="vehicleError" class="error-message">
-            Please choose your favorite ride.
-        </div>
-        <div class="separator"></div>
-        <!-- Note to driver -->
-        <div class="form-row">
-            <div class="field noteToDriver">
-                <i class="fa-regular fa-note-sticky"></i>
-                <textarea placeholder="Note to driver" name="note"></textarea>
+            <div id="vehicleError" class="error-message">
+                Please choose your favorite ride.
             </div>
-        </div>
-        <button class="submit-btn">
-            BOOK NOW
-        </button>
-    </form>
+            <div class="separator"></div>
+            <!-- Note to driver -->
+            <div class="form-row">
+                <div class="field noteToDriver">
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <textarea placeholder="Note to driver" name="note"></textarea>
+                </div>
+            </div>
+            <button class="submit-btn">
+                BOOK NOW
+            </button>
+        </form>
+    </div>
 </div>
 
-
-
-</div>
-</div>
 <script>
 
 document.addEventListener('DOMContentLoaded', function() {
-
     const form = document.getElementById('bookingForm');
     const vehicleError = document.getElementById('vehicleError');
     const radios = form.querySelectorAll('input[name="vehicle_class"]');
@@ -224,20 +220,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // =====================================================
     // 1. REMOVE ERRORS WHEN USER CORRECTS A FIELD
     // =====================================================
-
     form.querySelectorAll('input, select, textarea').forEach(field => {
-
         const clearError = function() {
-
             if (field.value.trim() !== '' && field.checkValidity()) {
                 field.classList.remove('field-error');
             }
-
             if (field.name === 'vehicle_class') {
                 vehicleError.style.display = 'none';
             }
         };
-
         field.addEventListener('input', clearError);
         field.addEventListener('change', clearError);
     });
@@ -246,75 +237,54 @@ document.addEventListener('DOMContentLoaded', function() {
     // =====================================================
     // 2. VALIDATE FORM BEFORE SUBMISSION
     // =====================================================
-
     form.addEventListener('submit', function(event) {
-
         let firstInvalid = null;
-
         // Reset previous errors
         form.querySelectorAll('.field-error').forEach(field => {
             field.classList.remove('field-error');
         });
-
         vehicleError.style.display = 'none';
-
         // Check all visible fields
         const fields = form.querySelectorAll(
             'input:not([type="hidden"]):not([type="radio"]), select, textarea'
         );
-
         fields.forEach(field => {
-
             if (field.disabled) return;
-
             // Ignore hidden fields (Standard / Airport)
             if (field.getClientRects().length === 0) return;
-
             const value = field.value.trim();
-
             if (value === '' || !field.checkValidity()) {
-
                 field.classList.add('field-error');
-
                 if (!firstInvalid) {
                     firstInvalid = field;
                 }
             }
-
         });
 
 
         // =================================================
         // 3. VEHICLE SELECTION
         // =================================================
-
         const selectedVehicle = form.querySelector(
             'input[name="vehicle_class"]:checked'
         );
-
         if (!selectedVehicle) {
-
             vehicleError.style.display = 'block';
-
             if (!firstInvalid) {
                 firstInvalid = form.querySelector('.photo-accordion');
             }
         }
-
 
         // =================================================
         // 4. BLOCK SUBMISSION IF INVALID
         // =================================================
 
         if (firstInvalid) {
-
             event.preventDefault();
-
             firstInvalid.scrollIntoView({
                 behavior: 'smooth',
                 block: 'center'
             });
-
             if (
                 firstInvalid.matches &&
                 firstInvalid.matches('input, select, textarea')
@@ -323,14 +293,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     preventScroll: true
                 });
             }
-
             return;
         }
-
         // All fields valid: submit normally
-
     });
-
 });
 
 
@@ -344,8 +310,7 @@ function showStandardJourney() {
     document.querySelector('.trip-type').classList.remove('hidden');
     document.querySelector('.flight-number').classList.add('hidden');
     // Clear inactive field errors
-    document.querySelector('[name="flight_number"]')
-        .classList.remove('field-error');
+    document.querySelector('[name="flight_number"]').classList.remove('field-error');
 }
 
 
@@ -359,8 +324,7 @@ function showAirportJourney() {
     document.querySelector('.trip-type').classList.add('hidden');
     document.querySelector('.flight-number').classList.remove('hidden');
     // Clear inactive field errors
-    document.querySelector('[name="journey_type"]')
-        .classList.remove('field-error');
+    document.querySelector('[name="journey_type"]').classList.remove('field-error');
 }
 
 </script>
