@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fontawesome-free-7.3.1-web/css/all.min.css">
-<link rel="stylesheet" href="css/styles_carpicker.css?v=20261222a">
-<link rel="stylesheet" href="styles.css?v=20261222a">
+<link rel="stylesheet" href="css/styles_carpicker.css?v=20261226">
+<link rel="stylesheet" href="styles.css?v=20261226">
 </head>
 
 <body>
@@ -28,7 +28,7 @@
 
 <div class="booking-card">
     <div class="card-glow"></div>
-    <form id="bookingForm" method="post" action="https://vb.lesrubbens.info/booking_submit.php">
+    <form id="bookingForm" method="post" action="https://vb.lesrubbens.info/booking_submit.php" novalidate>
         <input type="hidden" name="booking_type" value="standard">
     <!-- Tabs -->
     <div class="tabs">
@@ -214,42 +214,153 @@
 </div>
 </div>
 <script>
+
 document.addEventListener('DOMContentLoaded', function() {
-    const radios = document.querySelectorAll('input[name="vehicle_class"]');
-    const error = document.getElementById('vehicleError');
-    radios.forEach(radio => {
-        radio.addEventListener('change', function() {
-            error.style.display = 'none';
-        });
-    });
+
     const form = document.getElementById('bookingForm');
-    if(form) {
-        form.addEventListener('submit', function(e) {
-            const selected = document.querySelector('input[name="vehicle_class"]:checked'
-            );
-            if (!selected) {
-                e.preventDefault();
-                error.style.display = 'block';
-                document.querySelector('.photo-accordion').scrollIntoView({behavior: 'smooth',block: 'center'});
+    const vehicleError = document.getElementById('vehicleError');
+    const radios = form.querySelectorAll('input[name="vehicle_class"]');
+
+    // =====================================================
+    // 1. REMOVE ERRORS WHEN USER CORRECTS A FIELD
+    // =====================================================
+
+    form.querySelectorAll('input, select, textarea').forEach(field => {
+
+        const clearError = function() {
+
+            if (field.value.trim() !== '' && field.checkValidity()) {
+                field.classList.remove('field-error');
             }
+
+            if (field.name === 'vehicle_class') {
+                vehicleError.style.display = 'none';
+            }
+        };
+
+        field.addEventListener('input', clearError);
+        field.addEventListener('change', clearError);
+    });
+
+
+    // =====================================================
+    // 2. VALIDATE FORM BEFORE SUBMISSION
+    // =====================================================
+
+    form.addEventListener('submit', function(event) {
+
+        let firstInvalid = null;
+
+        // Reset previous errors
+        form.querySelectorAll('.field-error').forEach(field => {
+            field.classList.remove('field-error');
         });
-    }
+
+        vehicleError.style.display = 'none';
+
+        // Check all visible fields
+        const fields = form.querySelectorAll(
+            'input:not([type="hidden"]):not([type="radio"]), select, textarea'
+        );
+
+        fields.forEach(field => {
+
+            if (field.disabled) return;
+
+            // Ignore hidden fields (Standard / Airport)
+            if (field.getClientRects().length === 0) return;
+
+            const value = field.value.trim();
+
+            if (value === '' || !field.checkValidity()) {
+
+                field.classList.add('field-error');
+
+                if (!firstInvalid) {
+                    firstInvalid = field;
+                }
+            }
+
+        });
+
+
+        // =================================================
+        // 3. VEHICLE SELECTION
+        // =================================================
+
+        const selectedVehicle = form.querySelector(
+            'input[name="vehicle_class"]:checked'
+        );
+
+        if (!selectedVehicle) {
+
+            vehicleError.style.display = 'block';
+
+            if (!firstInvalid) {
+                firstInvalid = form.querySelector('.photo-accordion');
+            }
+        }
+
+
+        // =================================================
+        // 4. BLOCK SUBMISSION IF INVALID
+        // =================================================
+
+        if (firstInvalid) {
+
+            event.preventDefault();
+
+            firstInvalid.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            if (
+                firstInvalid.matches &&
+                firstInvalid.matches('input, select, textarea')
+            ) {
+                firstInvalid.focus({
+                    preventScroll: true
+                });
+            }
+
+            return;
+        }
+
+        // All fields valid: submit normally
+
+    });
+
 });
 
+
+// =========================================================
+// 5. STANDARD JOURNEY
+// =========================================================
 function showStandardJourney() {
     document.querySelector('[name="booking_type"]').value = 'standard';
     document.getElementById('standardJourney').classList.add('active');
     document.getElementById('airportJourney').classList.remove('active');
     document.querySelector('.trip-type').classList.remove('hidden');
     document.querySelector('.flight-number').classList.add('hidden');
+    // Clear inactive field errors
+    document.querySelector('[name="flight_number"]')
+        .classList.remove('field-error');
 }
 
+
+// =========================================================
+// 6. AIRPORT JOURNEY
+// =========================================================
 function showAirportJourney() {
     document.querySelector('[name="booking_type"]').value = 'airport';
     document.getElementById('airportJourney').classList.add('active');
     document.getElementById('standardJourney').classList.remove('active');
     document.querySelector('.trip-type').classList.add('hidden');
     document.querySelector('.flight-number').classList.remove('hidden');
+    // Clear inactive field errors
+    document.querySelector('[name="journey_type"]')
+        .classList.remove('field-error');
 }
 
 </script>

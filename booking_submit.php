@@ -240,6 +240,7 @@ if (!mail($to, $subject, $message, $headers)) {
         <title>Bonhomme Travels</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/fontawesome-free-7.3.1-web/css/all.min.css">
         <link rel="stylesheet" href="css/styles_carpicker.css?v=20261222a">
         <link rel="stylesheet" href="styles.css?v=20261222a">
