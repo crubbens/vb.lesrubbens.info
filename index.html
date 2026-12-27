@@ -192,7 +192,7 @@
                     </label>
                 </div>
             </div>
-            <div id="vehicleError" class="error-message">
+            <div id="vehicleError" class="error-message" style="text-align:center;">
                 Please choose your favorite ride.
             </div>
             <div class="separator"></div>
@@ -250,6 +250,9 @@ document.addEventListener('DOMContentLoaded', function() {
         );
         fields.forEach(field => {
             if (field.disabled) return;
+            // Note to driver is optional
+            if (field.name === 'note') return;
+
             // Ignore hidden fields (Standard / Airport)
             if (field.getClientRects().length === 0) return;
             const value = field.value.trim();
