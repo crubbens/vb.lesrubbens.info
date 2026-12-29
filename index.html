@@ -13,6 +13,12 @@
 </head>
 
 <body>
+<div id="navbar">
+    <a href="index.html">Home</a>
+    <a href="about_us.html">About us</a>
+    <a href="faq.html">F.A.Q.</a>
+    <a href="contact.html">Contact</a>
+</div>
 <div class="container">
     <div class="company-card">
         <div>
@@ -34,6 +40,9 @@
         <div class="tabs">
             <button type="button" class="tab active" title="Standard" id="standardJourney" onclick="showStandardJourney()">
                 <i class="fa-solid fa-suitcase"></i>
+            </button>
+            <button type="button" class="tab" title="By the hour" id="hourlyJourney" onclick="showByTheHourJourney()">
+                <i class="fa-solid fa-clock"></i>
             </button>
             <button type="button" class="tab" title="Airport dropoff/pickup" id="airportJourney" onclick="showAirportJourney()">
                 <i class="fa-solid fa-plane"></i>
@@ -61,7 +70,7 @@
             <!-- Destination -->
             <div class="field-group">
                 <div class="field destination">
-                    <i class="fa-regular fa-flag"></i>
+                    <i class="fa-solid fa-flag-checkered"></i>
                     <input type="text"
                         placeholder="Destination" name="destination_address">
                 </div>
@@ -76,6 +85,16 @@
                 <div class="field hidden flight-number">
                     <i class="fas fa-plane-departure"></i>
                     <input type="text" placeholder="Flight Number" name="flight_number">
+                </div>
+                <div class="field hidden duration">
+                    <i class="fa-solid fa-hourglass"></i>
+                    <select name="journey_duration">
+                        <option value="" disabled selected>Estimated duration</option>
+                        <option>4 hours</option>
+                        <option>5 hours</option>
+                        <option>6 hours</option>
+                        <option>7+ hours</option>
+                    </select>
                 </div>
             </div>
             <div class="separator"></div>
@@ -310,12 +329,35 @@ function showStandardJourney() {
     document.querySelector('[name="booking_type"]').value = 'standard';
     document.getElementById('standardJourney').classList.add('active');
     document.getElementById('airportJourney').classList.remove('active');
+    document.getElementById('hourlyJourney').classList.remove('active');
+    
     document.querySelector('.trip-type').classList.remove('hidden');
     document.querySelector('.flight-number').classList.add('hidden');
+    document.querySelector('.duration').classList.add('hidden');
+ 
     // Clear inactive field errors
     document.querySelector('[name="flight_number"]').classList.remove('field-error');
+    document.querySelector('[name="journey_duration"]').classList.remove('field-error');
 }
 
+
+// =========================================================
+// 6. BY THE HOUR JOURNEY
+// =========================================================
+function showByTheHourJourney() {
+    document.querySelector('[name="booking_type"]').value = 'by_the_hour';
+    document.getElementById('hourlyJourney').classList.add('active');
+    document.getElementById('standardJourney').classList.remove('active');
+    document.getElementById('airportJourney').classList.remove('active');
+
+    document.querySelector('.trip-type').classList.add('hidden');
+    document.querySelector('.flight-number').classList.add('hidden');
+    document.querySelector('.duration').classList.remove('hidden');
+
+    // Clear inactive field errors
+    document.querySelector('[name="flight_number"]').classList.remove('field-error');
+    document.querySelector('[name="journey_duration"]').classList.remove('field-error');
+}
 
 // =========================================================
 // 6. AIRPORT JOURNEY
@@ -324,12 +366,43 @@ function showAirportJourney() {
     document.querySelector('[name="booking_type"]').value = 'airport';
     document.getElementById('airportJourney').classList.add('active');
     document.getElementById('standardJourney').classList.remove('active');
+    document.getElementById('hourlyJourney').classList.remove('active');
+
     document.querySelector('.trip-type').classList.add('hidden');
     document.querySelector('.flight-number').classList.remove('hidden');
+    document.querySelector('.duration').classList.add('hidden');
+
     // Clear inactive field errors
     document.querySelector('[name="journey_type"]').classList.remove('field-error');
+    document.querySelector('[name="journey_duration"]').classList.remove('field-error');
 }
 
+document.addEventListener("DOMContentLoaded", function() {
+    // Récupérer le nom de la page actuelle
+    let currentPage = window.location.pathname.split("/").pop();
+
+    // Si aucune page n'est précisée, considérer index.html
+    if (!currentPage) {
+        currentPage = "index.html";
+    }
+
+    // Parcourir les liens du menu
+    document.querySelectorAll("#navbar a").forEach(link => {
+
+        // Supprimer l'ancienne classe active
+        link.classList.remove("active");
+
+        // Comparer avec la page actuelle
+        if (link.getAttribute("href") === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+});
 </script>
 </body>
 </html>

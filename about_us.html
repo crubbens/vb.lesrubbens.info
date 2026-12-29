@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonhomme Travels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fontawesome-free-7.3.1-web/css/all.min.css">
+<link rel="stylesheet" href="css/styles_carpicker.css?v=20261226">
+<link rel="stylesheet" href="styles.css?v=20261226">
+</head>
+
+<body>
+    <div id="navbar">
+        <a href="index.html">Home</a>
+        <a href="about_us.html">About us</a>
+        <a href="faq.html">F.A.Q.</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="container">   
+        <div class="booking-card" style="gap:10px;">
+            <div style="margin:auto; text-align: center;">
+                <img src="images/Bonhomme Travels Ltd gold.png" alt="VB Luxury Transport Logo" width="35%;">
+            </div>
+            <div class="full-width">
+                <div><h3 style="text-align:center; margin:20px; font-family: 'ADLaM Display', cursive; font-size: 22px; font-weight: 400; color: var(--gold);">A new kind of high‑end chauffeur service</h3>
+                    <p style="width:75%; margin:0 auto; line-height: 1.5em; text-align:left;">We believe luxury transportation should feel effortless, personal, and genuinely enjoyable — not just a ride from A to B.<br>
+                    That’s why we created a modern chauffeur service built like a startup: agile, human‑centered, and obsessed with delivering exceptional experiences.<br>
+                    Based in London and serving clients across the UK and beyond, our mission is simple: make every journey feel like something special.</p>
+                </div>
+            </div>
+            <div class="separator"></div>
+            <div class="two-columns RL">
+                <div>
+                    <h3>Born from passion, shaped by innovation</h3>
+                    Our company started with a clear idea: the chauffeur industry needed a refresh. Something more personal. More flexible. More aligned with how people live and travel today.<br>
+                    So we built a team of highly skilled chauffeurs who combine professionalism with warmth, discretion, and genuine care. Every member of our team is selected not only for their driving expertise, but for their ability to create a calm, premium, tailored experience.<br>
+                    Over time, our clients have trusted us for business travel, airport transfers, events, and everyday journeys — because they know we deliver more than transportation. We deliver attention, comfort, and a sense of ease.
+                </div>
+                <div class="image"><img src="images/R.jpg" alt="Bonhomme Maastricht branded transportation truck" width="75%;"></div>
+            </div>
+        </div>
+        <div class="booking-card" style="gap:10px;">
+            <div class="two-columns LR">
+                <div class="image"><img src="images/Bonhomme-005.jpg" alt="Bonhomme drivers" width="75%;"></div>
+                <div><h3>Excellence without compromise</h3>
+                    We aim to redefine what “high‑end chauffeur service” means. For us, excellence is not about formality, it’s about intention.<br>
+                    Every detail matters:<ul style="text-align: left; margin-left:20px; padding-left: 20px;">
+                    <li>immaculate vehicles,</li>
+                    <li>seamless communication,</li>
+                    <li>punctuality down to the minute,</li>
+                    <li>a service that adapts to you, not the other way around.</li>
+                    </ul>
+                    From booking to arrival, we make sure everything feels smooth, intuitive, and stress‑free.
+                </div>
+            </div>
+            <div class="separator"></div>
+            <div class="two-columns RL">
+                <div><h3>Luxury, reimagined for the modern world</h3>
+                    We see a future where premium travel is:
+                    <ul style="text-align: left; margin-left:20px; padding-left: 20px;">
+                        <li>simple to book,</li>
+                        <li>beautifully personalized,</li>
+                        <li>supported by smart technology,</li>
+                        <li>and always centered around human service.</li>
+                    </ul>
+                    Our goal is to become the go‑to choice for clients who value comfort, reliability, and a touch of sophistication — whether they’re traveling for business, celebrating a milestone, or simply enjoying a refined way to move through the city.<br>
+                    Every journey should feel like a signature experience: quiet, elegant, and perfectly tailored.
+                </div>
+                <div class="image"><img src="images/Bonhomme-001-1.jpg" alt="Bonhomme Maastricht branded transportation truck" width="75%;"></div>
+            </div>
+            <div class="separator"></div>
+            <div class="two-columns LR">
+                <div class="image"><img src="images/Bonhomme-006.jpg" alt="Bonhomme Maastricht fleet" width="75%;"></div>
+                <div><h3>More than a ride — a moment designed for you</h3>
+                    With us, you don’t just travel. You enjoy a curated, high‑end experience crafted with care.<br>
+                    Welcome to the new standard of chauffeur service. Welcome to a smarter, friendlier, more personal way to move.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    // Récupérer le nom de la page actuelle
+    let currentPage = window.location.pathname.split("/").pop();
+
+    // Si aucune page n'est précisée, considérer index.html
+    if (!currentPage) {
+        currentPage = "index.html";
+    }
+
+    // Parcourir les liens du menu
+    document.querySelectorAll("#navbar a").forEach(link => {
+
+        // Supprimer l'ancienne classe active
+        link.classList.remove("active");
+
+        // Comparer avec la page actuelle
+        if (link.getAttribute("href") === currentPage) {
+            link.classList.add("active");
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>
