@@ -53,11 +53,11 @@
             <div class="form-row">
                 <div class="field">
                     <i class="fa-regular fa-calendar"></i>
-                    <input type="date" name="travel_date">
+                    <input type="date" id="travelDate" name="travel_date" min="2026-01-01">
                 </div>
                 <div class="field">
                     <i class="fa-regular fa-clock"></i>
-                    <input type="time" name="travel_time">
+                    <input type="time" id="travelTime" name="travel_time" step="300">
                 </div>
             </div>
             <div class="separator"></div>
@@ -235,6 +235,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('bookingForm');
     const vehicleError = document.getElementById('vehicleError');
     const radios = form.querySelectorAll('input[name="vehicle_class"]');
+    // =====================================================
+    // BLOCK EARLIER DATE THAN TODAY FOR BOOKING
+    // =====================================================
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const minDate = `${year}-${month}-${day}`;
+    document.getElementById("travelDate").min = minDate;
 
     // =====================================================
     // 1. REMOVE ERRORS WHEN USER CORRECTS A FIELD
