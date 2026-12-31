@@ -57,7 +57,7 @@
                 </div>
                 <div class="field">
                     <i class="fa-regular fa-clock"></i>
-                    <input type="time" id="travelTime" name="travel_time" step="300">
+                    <input type="time" id="travelTime" name="travel_time" step="300" title="London Timezone">
                 </div>
             </div>
             <div class="separator"></div>
@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const vehicleError = document.getElementById('vehicleError');
     const radios = form.querySelectorAll('input[name="vehicle_class"]');
     // =====================================================
-    // BLOCK EARLIER DATE THAN TODAY FOR BOOKING
+    // DATE PICKER SHOWS NO EARLIER DATE THAN TODAY FOR BOOKING
     // =====================================================
     const today = new Date();
     const year = today.getFullYear();
@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     // =====================================================
-    // 2. VALIDATE FORM BEFORE SUBMISSION
+    // VALIDATE FORM BEFORE SUBMISSION
     // =====================================================
     form.addEventListener('submit', function(event) {
         let firstInvalid = null;
@@ -291,10 +291,59 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         });
+        // =====================================================
+        // CHECK LONDON BOOKING DATE AND TIME
+        // =====================================================
+            function getLondonDeparture(travelDate, travelTime) {
+                const [year, month, day] = travelDate.split("-").map(Number);
+                const [hour, minute] = travelTime.split(":").map(Number);
+                const dateTime = {timeZone: "Europe/London",year,month,day,hour,minute};
+                try {
+                    // Reject ambiguous and nonexistent times
+                    const departure = Temporal.ZonedDateTime.from(
+                        dateTime,
+                        { disambiguation: "reject" }
+                    );
+                    return departure;
+                } catch (error) {
+                    throw new Error("The selected time is invalid or ambiguous due to the UK daylight saving time change. Please choose another time.");
+                }
+            }
 
+        const travelDateInput = document.getElementById("travelDate");
+        const travelTimeInput = document.getElementById("travelTime");
+        const travelDate = travelDateInput.value;
+        const travelTime = travelTimeInput.value;
+        if (travelDate && travelTime) {
+            try {
+                const departureDate = getLondonDeparture(
+                    travelDate,
+                    travelTime
+                );
+                const currentDate = Temporal.Now.zonedDateTimeISO("Europe/London");
+                // Difference in minutes
+                const ecart = (departureDate.epochMilliseconds - currentDate.epochMilliseconds) / 60000;
+                console.log("London departure:", departureDate.toString());
+                console.log("Minutes before departure:", ecart);
+                if (ecart < 60) {
+                    event.preventDefault();
+                    travelDateInput.classList.add("field-error");
+                    travelTimeInput.classList.add("field-error");
+                    alert("We need a minimum of an hour to organize your journey properly.\nNote that we operate in London Timezone.");
+                    return;
+                }
 
+            } catch (error) {
+                event.preventDefault();
+                travelDateInput.classList.add("field-error");
+                travelTimeInput.classList.add("field-error");
+                alert(error.message);
+                return;
+            }
+        }
+    
         // =================================================
-        // 3. VEHICLE SELECTION
+        // VEHICLE SELECTION
         // =================================================
         const selectedVehicle = form.querySelector(
             'input[name="vehicle_class"]:checked'
@@ -307,7 +356,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         // =================================================
-        // 4. BLOCK SUBMISSION IF INVALID
+        // BLOCK SUBMISSION IF INVALID
         // =================================================
 
         if (firstInvalid) {
@@ -332,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 // =========================================================
-// 5. STANDARD JOURNEY
+// SHOW STANDARD JOURNEY TAB
 // =========================================================
 function showStandardJourney() {
     document.querySelector('[name="booking_type"]').value = 'standard';
@@ -351,7 +400,7 @@ function showStandardJourney() {
 
 
 // =========================================================
-// 6. BY THE HOUR JOURNEY
+// SHOW BY THE HOUR JOURNEY TAB
 // =========================================================
 function showByTheHourJourney() {
     document.querySelector('[name="booking_type"]').value = 'by_the_hour';
@@ -369,7 +418,7 @@ function showByTheHourJourney() {
 }
 
 // =========================================================
-// 6. AIRPORT JOURNEY
+// SHOW AIRPORT JOURNEY TAB
 // =========================================================
 function showAirportJourney() {
     document.querySelector('[name="booking_type"]').value = 'airport';
@@ -385,6 +434,10 @@ function showAirportJourney() {
     document.querySelector('[name="journey_type"]').classList.remove('field-error');
     document.querySelector('[name="journey_duration"]').classList.remove('field-error');
 }
+
+// =========================================================
+// MENU
+// =========================================================
 
 document.addEventListener("DOMContentLoaded", function() {
     // Récupérer le nom de la page actuelle
