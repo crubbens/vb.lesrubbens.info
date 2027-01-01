@@ -219,7 +219,7 @@
             text-align: center;
             color: #8190a5;
             font-size: 12px;
-            margin-top: 22px
+            margin-top: 5px;
         }
 
         @media(max-width:540px) {
@@ -292,8 +292,8 @@
             display:flex;
             justify-content: space-between;
             align-items: center;
-            font-size:14px;
-            color:white;
+            font-size:20px;
+            color:#edf3fc;
         }
         
 
@@ -337,16 +337,16 @@
         <div class="track">
             <div class="fill" id="progressFill"></div>
         </div>
-
+<div class="gregorian" style="margin-top:20px;">
             <div class="label">CONVERTIR UNE DATE GREGORIENNE</div>
             <div class="conversion">
-                <div>
-                    <label for="dateConvert">Date à convertir:</label>
-                    <input id="dateConvert" type="datetime-local" name="dateConvert">
+                <div style="margin-top:10px;">
+                    <label for="dateConvert">Date:</label>
+                    <input id="dateConvert" type="date" name="dateConvert">
                 </div>
                 <div><p id="dateConvertie"></p></div>
             </div>
-                
+</div>
  <footer> </footer>
     </main>
  
@@ -781,7 +781,7 @@
     function displayDate(){
         let gregodate = new Date(document.getElementById("dateConvert").value);
         let repDate = republicanDate(gregodate);
-        document.getElementById("dateConvertie").innerHTML = repDate.date +" "+repDate.rural;
+        document.getElementById("dateConvertie").innerHTML = repDate.date +"<br>"+repDate.rural;
     }
 
     // ==========================================
